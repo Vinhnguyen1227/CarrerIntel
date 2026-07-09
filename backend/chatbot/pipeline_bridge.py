@@ -61,7 +61,7 @@ P3 = _load("phase3_pipeline", os.path.join(P3_DIR, "pipeline.py"))
 P4 = _load("phase4_pipeline", os.path.join(P4_DIR, "pipeline.py"))
 
 
-# ── Singletons (heavy: PhoBERT NER, BGE-M3 embedder) ──────────────────
+# ── Singletons (heavy: Electra NER, BGE-M3 embedder) ──────────────────
 
 _pipeline3 = None
 _pipeline4 = None
@@ -100,7 +100,7 @@ def warmup():
         return
 
     t0 = time.time()
-    logger.info("pipeline_bridge: warming up PhoBERT NER + BGE-M3 models...")
+    logger.info("pipeline_bridge: warming up Electra NER + BGE-M3 models...")
 
     pipeline3, pipeline4 = _get_pipelines()
 

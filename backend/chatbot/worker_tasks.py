@@ -27,7 +27,7 @@ session_store = SessionStore()
 
 @signals.worker_process_init.connect
 def _on_worker_init(**kwargs):
-    """Pre-warm PhoBERT NER + BGE-M3 at worker startup.
+    """Pre-warm Electra NER + BGE-M3 at worker startup.
 
     Runs before any task is consumed so the first PDF upload
     doesn't pay the ~50s model-loading penalty.
@@ -46,7 +46,7 @@ def process_cv_task(self, file_path: str, filename: str, session_id: str, job_id
         PROCESSING -> COMPLETED (with `result` payload)
         PROCESSING -> FAILED (with `error` message)
     """
-    # Importing here keeps worker fork-time fast and avoids loading PhoBERT
+    # Importing here keeps worker fork-time fast and avoids loading Electra NER
     # in the FastAPI process that only enqueues jobs.
     import pipeline_bridge
     from supabase_client import supabase_client

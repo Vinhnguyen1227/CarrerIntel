@@ -1,18 +1,21 @@
 import os
 import sys
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
 # Thêm đường dẫn để test
 sys.path.append(os.path.abspath("d:/Job-Market-Analytics-Platform/backend/chatbot"))
 sys.path.append(os.path.abspath("d:/Job-Market-Analytics-Platform/chatbot/phase 3-semantic chunking"))
 sys.path.append(os.path.abspath("d:/Job-Market-Analytics-Platform/chatbot/phase 4-validation and storage"))
 
-from ner_extractor import PhoBERTNERExtractor
+from ner_extractor import ElectraNERExtractor
 from embedder import ResumeEmbedder
 
 def test_ner():
     print("Testing NER...")
     try:
-        extractor = PhoBERTNERExtractor()
+        extractor = ElectraNERExtractor()
         res = extractor.extract_from_text("Nguyễn Văn A làm việc tại FPT")
         print("NER OK", res)
     except Exception as e:
